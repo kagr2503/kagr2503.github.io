@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Play our games early | One More Level Club</title>
-<meta name="description" content="Try Arrow Escape, Cropfall and Nightdoku on Android before they launch. Free.">
-<meta property="og:title" content="Play our games early">
-<meta property="og:description" content="Try Arrow Escape, Cropfall and Nightdoku on Android before they launch. Free.">
-<meta property="og:image" content="https://kagr2503.github.io/join/arrow-escape.png">
+<title>Play Nightdoku early | One More Level Club</title>
+<meta name="description" content="Like sudoku, with owls instead of numbers. Join our Android testers, and try Arrow Escape and Cropfall too.">
+<meta property="og:title" content="Play Nightdoku before it launches">
+<meta property="og:description" content="Like sudoku, with owls instead of numbers. Join our Android testers, and try Arrow Escape and Cropfall too.">
+<meta property="og:image" content="https://kagr2503.github.io/join/nightdoku.png">
 <style>
 body{margin:0;background:#f4f6ff;color:#1c2340;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:520px;margin:0 auto;padding:28px 20px 48px}
@@ -25,6 +25,10 @@ a.b{display:block;background:#2b4be0;color:#fff;text-align:center;text-decoratio
 a.b+a.b{margin-top:10px}
 a.b.second{background:#fff;color:#2340c4;box-shadow:inset 0 0 0 2px #2b4be0}
 a:focus-visible{outline:3px solid #1c2340;outline-offset:3px}
+.lead{display:flex;align-items:center;gap:16px;margin:12px 0;scroll-margin-top:12px}
+.lead img{border-radius:18px;flex:none}
+.lead h1{margin:0;font-size:28px}
+#inapp{margin:0 0 16px}
 .note{background:#fff4d6;border-radius:12px;padding:14px 16px;margin:16px 0 0}
 ul,ol{margin:0;padding-left:22px}
 ol{margin-bottom:12px}
@@ -34,45 +38,54 @@ li{margin:0 0 8px}
 <body>
 <main>
 <p class="club">One More Level Club</p>
-<h1>Play our games early</h1>
-<p>Our games are still being tested, and you can help. It is free. You need an Android phone, and you must be 13 or older.</p>
-<p class="note"><strong>Use one Google account for every step:</strong> the one your Play Store uses. To check it, open the Play Store app and tap your picture at the top right.</p>
+<div class="note" id="inapp" hidden>
+<p><strong>Open this page in Chrome first.</strong> Google may not let you sign in inside this app.</p>
+<a class="b" id="openchrome" href="https://kagr2503.github.io/join/">Open in Chrome</a>
+<p style="margin:10px 0 0;font-size:16px">If the button does nothing, tap the three dots at the top and choose to open the page in your browser.</p>
+</div>
+<div class="lead" id="nightdoku">
+<img src="nightdoku.png" alt="" width="88" height="88">
+<div><h1>Play Nightdoku before it launches</h1></div>
+</div>
+<p>It is like sudoku, with owls instead of numbers. No ads between levels. We need a few more testers, and joining is free. You need an Android phone, and you must be 13 or older.</p>
+<p class="note"><strong>Use one Google account for all three steps:</strong> the one your Play Store uses. To check it, open the Play Store app and tap your picture at the top right.</p>
 
 <h2>Step 1: Join the testers group</h2>
 <div class="card">
-<p>You do this only once, for all our games.</p>
 <ol>
 <li>Tap the button below and choose your Play Store account. Sign in if Google asks.</li>
-<li>Tap <strong>"Join group"</strong> at the top of the next page, and confirm.</li>
+<li>Tap <strong>"Join group"</strong> at the top of the next page, and confirm. Then come back here.</li>
 </ol>
 <a class="b" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fonemorelevelclub-testers%2Fabout">Join the group</a>
 </div>
 
 <h2>Step 2: Become a tester</h2>
-<p>Tap the button for each game you want, then tap <strong>"Become a tester"</strong> on the Google page that opens. Come back here for step 3.</p>
+<div class="card">
+<p>Tap the button, then tap <strong>"Become a tester"</strong> on the Google page that opens.</p>
+<a class="b" href="https://play.google.com/apps/testing/com.kagr.nightgrove">Become a Nightdoku tester</a>
+</div>
+
+<h2>Step 3: Install Nightdoku</h2>
+<div class="card">
+<p><strong>Google Play says "not found" until steps 1 and 2 are done</strong> with the same Google account your Play Store uses.</p>
+<a class="b" href="https://play.google.com/store/apps/details?id=com.kagr.nightgrove">Install Nightdoku</a>
+<p style="margin:12px 0 0;font-size:16px;color:#4a5272">Android 7 or newer. Some older phones, such as the Redmi Y2, cannot install it.</p>
+</div>
+
+<h2>Two more games to test</h2>
+<p>You join the group (step 1) only once. After that, each game needs just these two taps.</p>
 
 <section class="card" id="arrow-escape">
-<div class="game"><img src="arrow-escape.png" alt="" width="64" height="64"><div><h3>Arrow Escape</h3><p>Android 8 or newer.</p></div></div>
-<a class="b" href="https://play.google.com/apps/testing/com.kagr.quiver">Become an Arrow Escape tester</a>
+<div class="game"><img src="arrow-escape.png" alt="" width="64" height="64"><div><h3>Arrow Escape</h3><p>Tap the arrows in the right order to clear the board. Android 8 or newer.</p></div></div>
+<a class="b" href="https://play.google.com/apps/testing/com.kagr.quiver">1. Become an Arrow Escape tester</a>
+<a class="b second" href="https://play.google.com/store/apps/details?id=com.kagr.quiver">2. Install Arrow Escape</a>
 </section>
 
 <section class="card" id="cropfall">
-<div class="game"><img src="cropfall.png" alt="" width="64" height="64"><div><h3>Cropfall</h3><p>Android 7.1 or newer.</p></div></div>
-<a class="b" href="https://play.google.com/apps/testing/com.kagr.tumblepatch">Become a Cropfall tester</a>
+<div class="game"><img src="cropfall.png" alt="" width="64" height="64"><div><h3>Cropfall</h3><p>Drop fruit, and two of the same grow into the next one. Android 7.1 or newer.</p></div></div>
+<a class="b" href="https://play.google.com/apps/testing/com.kagr.tumblepatch">1. Become a Cropfall tester</a>
+<a class="b second" href="https://play.google.com/store/apps/details?id=com.kagr.tumblepatch">2. Install Cropfall</a>
 </section>
-
-<section class="card" id="nightdoku">
-<div class="game"><img src="nightdoku.png" alt="" width="64" height="64"><div><h3>Nightdoku</h3><p>Android 7 or newer. Some older phones, such as the Redmi Y2, cannot install it.</p></div></div>
-<a class="b" href="https://play.google.com/apps/testing/com.kagr.nightgrove">Become a Nightdoku tester</a>
-</section>
-
-<h2>Step 3: Install</h2>
-<div class="card">
-<p class="note" style="margin:0 0 14px"><strong>Google Play says "not found" until steps 1 and 2 are done</strong> with the same Google account your Play Store uses.</p>
-<a class="b second" href="https://play.google.com/store/apps/details?id=com.kagr.quiver">Install Arrow Escape</a>
-<a class="b second" href="https://play.google.com/store/apps/details?id=com.kagr.tumblepatch">Install Cropfall</a>
-<a class="b second" href="https://play.google.com/store/apps/details?id=com.kagr.nightgrove">Install Nightdoku</a>
-</div>
 
 <h2>Know someone who likes puzzles?</h2>
 <div class="card">
@@ -94,7 +107,7 @@ li{margin:0 0 8px}
 <li>"Not found" or "not available": the game is hidden from everyone who is not a tester yet. Check these in order:
 <ol>
 <li>You joined the group (step 1).</li>
-<li>You tapped "Become a tester" for this game (step 2). Each game needs its own tap.</li>
+<li>You tapped "Become a tester" for this game . Each game needs its own tap.</li>
 <li>The Play Store app uses the same Google account. Tap your picture at the top right of the Play Store to see it or change it.</li>
 </ol></li>
 <li>Searching for our games in the Play Store does not work yet. Use the buttons on this page.</li>
@@ -109,5 +122,14 @@ li{margin:0 0 8px}
 <li>Privacy policies: <a href="https://kagr2503.github.io/game-policies/quiver/privacy-policy.html">Arrow Escape</a>, <a href="https://kagr2503.github.io/game-policies/tumblepatch/privacy-policy.html">Cropfall</a>, <a href="https://kagr2503.github.io/game-policies/nightgrove/privacy-policy.html">Nightdoku</a></li>
 </ul>
 </main>
+<script>
+// Instagram and Facebook open links inside their own app, where Google sign-in can fail.
+(function(){
+  var ua=navigator.userAgent;
+  if(!/Android/.test(ua)||!/Instagram|FBAN|FBAV|FB_IAB/.test(ua))return;
+  document.getElementById("inapp").hidden=false;
+  document.getElementById("openchrome").href="intent://kagr2503.github.io/join/"+location.search+"#Intent;scheme=https;package=com.android.chrome;end";
+})();
+</script>
 </body>
 </html>
