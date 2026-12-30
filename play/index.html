@@ -67,9 +67,9 @@ footer a{color:#fff;font-size:16px;padding:10px;min-height:44px}
   <svg id="board" aria-label="Puzzle board"></svg>
   <div id="card" hidden></div>
 </div>
-<footer><a id="get" href="../join/">Get the full game for Android</a></footer>
+<footer><a id="get" href="join/">Get the full game for Android</a></footer>
 </main>
-<noscript><p style="padding:20px">This puzzle needs JavaScript. You can still <a href="../join/" style="color:#fff">get the full game</a>.</p></noscript>
+<noscript><p style="padding:20px">This puzzle needs JavaScript. You can still <a href="join/" style="color:#fff">get the full game</a>.</p></noscript>
 <script src="boards.js"></script>
 <script>
 (function(){
@@ -81,7 +81,7 @@ var svg=$("board"), lv, pieces, alive, wrong, misses, fails=0, busy, idle, step=
 
 // Keep the channel tag, so a visit can be followed from the video to the join page.
 var from=(new URLSearchParams(location.search).get("from")||"").replace(/[^a-z0-9-]/gi,"").slice(0,20);
-var JOIN="../join/?from=play"+(from?"-"+from:"");
+var JOIN="join/?from=play"+(from?"-"+from:"");
 $("get").href=JOIN;
 
 function store(k,v){try{if(v===undefined)return localStorage.getItem("ae-"+k);localStorage.setItem("ae-"+k,v)}catch(e){return null}}
