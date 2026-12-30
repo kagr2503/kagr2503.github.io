@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arrow Escape: play a few boards now</title>
+<meta name="description" content="Tap the arrows in the right order to clear the board. Play six boards in your browser, nothing to install.">
+<meta name="theme-color" content="#141a4d">
+<link rel="canonical" href="https://kagr2503.github.io/play/">
+<link rel="icon" href="../join/arrow-escape.png">
+<meta property="og:title" content="Can you clear the board?">
+<meta property="og:description" content="Tap the arrows in the right order. Play now in your browser, nothing to install.">
+<meta property="og:image" content="https://kagr2503.github.io/play/share.png">
+<meta property="og:url" content="https://kagr2503.github.io/play/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Fredoka;src:url(fredoka.ttf) format("truetype");font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#2b3fc4;background:linear-gradient(#3f5be8,#232c94) fixed;color:#fff;font:500 18px/1.4 Fredoka,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;height:100vh;height:100dvh;min-height:480px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:20px;font-weight:600;line-height:1.1;margin:0}
+h1 small{display:block;font-size:15px;font-weight:500;color:#dfe4ff;margin-top:3px}
+.right{display:flex;align-items:center;gap:6px}
+.icon:disabled{opacity:.35;cursor:default}
+#tries{display:flex;gap:4px}
+#tries i{width:14px;height:14px;border-radius:50%;background:#ffd23d}
+#tries i.gone{background:none;box-shadow:inset 0 0 0 2px #aeb8f5}
+.icon{width:44px;height:44px;border:0;border-radius:12px;background:none;color:#fff;padding:10px;cursor:pointer}
+.icon svg{display:block;width:24px;height:24px}
+#say{min-height:50px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;text-wrap:balance}
+#tray{flex:1;min-height:0;background:#fff1dc;border-radius:22px;position:relative;box-shadow:0 5px 0 #161d66;overflow:hidden}
+#board{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#board g[role=button]{cursor:pointer;outline:none}
+#board g[role=button]:focus-visible .rim{stroke:#141a4d;stroke-width:.74}
+#board .free{animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+#card{position:absolute;inset:0;background:#fff1dc;color:#141a4d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:12px;overflow:auto}
+#card h2{font-size:30px;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+#card p{margin:0;max-width:30ch}
+.btn{display:block;width:100%;max-width:340px;border:0;border-radius:16px;padding:14px 16px;font:600 19px/1.2 Fredoka,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;background:#ffd23d;color:#141a4d;box-shadow:0 4px 0 #c98f00}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c98f00}
+.btn.quiet{background:#fff;box-shadow:0 4px 0 #d9c3a0}
+#card a:not(.btn){color:#2340c4}
+footer{display:flex;justify-content:center}
+footer a{color:#fff;font-size:16px;padding:10px;min-height:44px}
+:focus-visible{outline:3px solid #ffd23d;outline-offset:2px}
+#card :focus-visible{outline-color:#2340c4}
+#card h2:focus{outline:none}
+@media (prefers-reduced-motion:reduce){#board .free{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Arrow Escape<small id="where">Board 1 of 6</small></h1>
+  <div class="right">
+    <div id="tries" role="img" aria-label="3 wrong taps left"><i></i><i></i><i></i></div>
+    <button class="icon" id="again" aria-label="Start this board again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg></button>
+    <button class="icon" id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path id="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/><path id="cross" d="M16 9.500l5 5m0-5l-5 5" style="display:none"/></svg></button>
+  </div>
+</header>
+<p id="say" aria-live="polite"></p>
+<div id="tray">
+  <svg id="board" aria-label="Puzzle board"></svg>
+  <div id="card" hidden></div>
+</div>
+<footer><a id="get" href="../join/">Get the full game for Android</a></footer>
+</main>
+<noscript><p style="padding:20px">This puzzle needs JavaScript. You can still <a href="../join/" style="color:#fff">get the full game</a>.</p></noscript>
+<script src="boards.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)}, NS="http://www.w3.org/2000/svg";
+var FILL=["#4697fa","#f69000","#028d61","#f97ea9"], RIM=["#3578d1","#d26e00","#006944","#d35e89"];
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var svg=$("board"), lv, pieces, alive, wrong, misses, fails=0, busy, idle, step=0, daily=false, last=null;
+
+// Keep the channel tag, so a visit can be followed from the video to the join page.
+var from=(new URLSearchParams(location.search).get("from")||"").replace(/[^a-z0-9-]/gi,"").slice(0,20);
+var JOIN="../join/?from=play"+(from?"-"+from:"");
+$("get").href=JOIN;
+
+function store(k,v){try{if(v===undefined)return localStorage.getItem("ae-"+k);localStorage.setItem("ae-"+k,v)}catch(e){return null}}
+
+/* ---- sound ---- */
+var on=store("sound")!=="0", ac=null, buf={};
+function wake(){
+  if(!on||ac)return; var A=window.AudioContext||window.webkitAudioContext; if(!A)return;
+  ac=new A(); ["slide","blocked","clear"].forEach(function(n){
+    fetch(n+".wav").then(function(r){return r.arrayBuffer()}).then(function(b){return ac.decodeAudioData(b)}).then(function(b){buf[n]=b}).catch(function(){})});
+}
+function play(n){if(!on||!ac||!buf[n])return; if(ac.state==="suspended")ac.resume(); var s=ac.createBufferSource(),g=ac.createGain(); g.gain.value=.5; s.buffer=buf[n]; s.connect(g); g.connect(ac.destination); s.start()}
+function showSound(){$("sound").setAttribute("aria-pressed",on);$("waves").style.display=on?"":"none";$("cross").style.display=on?"none":""}
+$("sound").onclick=function(){on=!on;store("sound",on?"1":"0");showSound();wake()};
+showSound();
+
+/* ---- rules: an arrow leaves if nothing else stands between its head and the edge ---- */
+function way(p){var a=p[p.length-2],b=p[p.length-1];return [b[0]-a[0],b[1]-a[1]]}
+function blocker(i){
+  var occ={}; alive.forEach(function(j){pieces[j].forEach(function(c){occ[c]=j})});
+  var d=way(pieces[i]),h=pieces[i][pieces[i].length-1],x=h[0],y=h[1],n=0;
+  for(;;){x+=d[0];y+=d[1];n++; if(x<0||y<0||x>=lv.w||y>=lv.h)return null; var o=occ[[x,y]]; if(o!==undefined&&o!==i)return {by:o,n:n}}
+}
+function free(){return alive.filter(function(i){return !blocker(i)})}
+
+/* ---- drawing ---- */
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function snake(p,s){
+  if(s<=0)return p;
+  var a=p[p.length-2],b=p[p.length-1],far=p.concat([[b[0]+(b[0]-a[0])*(s+1),b[1]+(b[1]-a[1])*(s+1)]]);
+  var out=[],from=s,to=s+p.length-1,run=0;
+  for(var i=0;i<far.length-1;i++){
+    var u=far[i],v=far[i+1],n=Math.abs(v[0]-u[0])+Math.abs(v[1]-u[1]),lo=Math.max(from,run),hi=Math.min(to,run+n);
+    if(hi>lo){var at=function(d){return [u[0]+(v[0]-u[0])*(d-run)/n,u[1]+(v[1]-u[1])*(d-run)/n]}; if(!out.length)out.push(at(lo)); out.push(at(hi))}
+    run+=n;
+  }
+  return out;
+}
+function shape(p){
+  var a=p[p.length-2],b=p[p.length-1],n=Math.hypot(b[0]-a[0],b[1]-a[1])||1,dx=(b[0]-a[0])/n,dy=(b[1]-a[1])/n;
+  var at=function(f,s){return (b[0]+dx*f-dy*s).toFixed(3)+" "+(b[1]+dy*f+dx*s).toFixed(3)};
+  var body="M"+p[0][0].toFixed(3)+" "+p[0][1].toFixed(3);
+  for(var i=1;i<p.length-1;i++){
+    var q=p[i-1],c=p[i],r=p[i+1],la=Math.hypot(c[0]-q[0],c[1]-q[1]),lb=Math.hypot(r[0]-c[0],r[1]-c[1]);
+    var turn=Math.abs((c[0]-q[0])*(r[1]-c[1])-(c[1]-q[1])*(r[0]-c[0]));
+    if(la<1e-6||lb<1e-6||turn<1e-6){body+="L"+c[0].toFixed(3)+" "+c[1].toFixed(3);continue}
+    var k=Math.min(.28,la/2,lb/2);
+    body+="L"+(c[0]+(q[0]-c[0])/la*k).toFixed(3)+" "+(c[1]+(q[1]-c[1])/la*k).toFixed(3)+"Q"+c[0].toFixed(3)+" "+c[1].toFixed(3)+" "+(c[0]+(r[0]-c[0])/lb*k).toFixed(3)+" "+(c[1]+(r[1]-c[1])/lb*k).toFixed(3);
+  }
+  return {body:body+"L"+at(-.1,0), rim:"M"+at(.35,0)+"L"+at(-.03,.38)+"L"+at(-.03,-.38)+"Z", tip:"M"+at(.305,0)+"L"+at(.015,.335)+"L"+at(.015,-.335)+"Z"};
+}
+var parts;
+function place(i,s){var d=shape(snake(pieces[i],s)),q=parts[i];q.r.setAttribute("d",d.body);q.f.setAttribute("d",d.body);q.R.setAttribute("d",d.rim);q.F.setAttribute("d",d.tip)}
+function tint(i,bad){var q=parts[i],c=i%4,f=bad?"#e8384f":FILL[c],r=bad?"#a81f36":RIM[c];q.f.setAttribute("stroke",f);q.F.setAttribute("fill",f);q.F.setAttribute("stroke",f);q.r.setAttribute("stroke",r);q.R.setAttribute("fill",r);q.R.setAttribute("stroke",r)}
+var WAY={"0,-1":"up","0,1":"down","-1,0":"left","1,0":"right"};
+function draw(){
+  svg.textContent=""; parts=[];
+  svg.setAttribute("viewBox",[-.9,-.9,lv.w+.8,lv.h+.8].join(" "));
+  pieces.forEach(function(p,i){
+    var g=el("g",{role:"button",tabindex:"0","aria-label":"Arrow pointing "+WAY[way(p)]},svg),L={fill:"none","stroke-linecap":"round","stroke-linejoin":"round"};
+    var q={g:g,r:el("path",Object.assign({"class":"rim","stroke-width":".58"},L),g),R:el("path",{"stroke-width":".18","stroke-linejoin":"round"},g),f:el("path",Object.assign({"stroke-width":".48"},L),g),F:el("path",{"stroke-width":".18","stroke-linejoin":"round"},g)};
+    parts[i]=q; tint(i); place(i,0);
+    g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();wake();tap(i)}});
+  });
+}
+
+/* ---- play ---- */
+function tries(){var t=$("tries"),left=3-wrong;[].forEach.call(t.children,function(e,k){e.className=k<left?"":"gone"});t.setAttribute("aria-label",left+" wrong taps left")}
+function say(t){$("say").textContent=t}
+function nudge(){clearTimeout(idle);idle=setTimeout(function(){var f=free();if(f.length&&!busy)parts[f[0]].g.classList.add("free")},fails>1?2500:step===0&&!daily?3500:12000)}
+function calmDown(){parts.forEach(function(q){q.g.classList.remove("free")})}
+function run(ms,f,done){
+  if(calm){f(1);done();return}
+  var t0=null; requestAnimationFrame(function go(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/ms);f(k);k<1?requestAnimationFrame(go):done()});
+}
+var token=0;
+function load(level){
+  token++; lv=level; pieces=level.p.map(function(s){return s.split(" ").map(function(c){return c.split(",").map(Number)})});
+  alive=pieces.map(function(_,i){return i}); wrong=0; misses=0; busy=false;
+  $("card").hidden=true; svg.removeAttribute("aria-hidden"); $("again").disabled=false;
+  $("where").textContent=daily?"Today: "+pieces.length+" arrows":"Board "+(step+1)+" of "+WEB.length;
+  tries(); draw(); nudge();
+}
+function tap(i){
+  if(busy||alive.indexOf(i)<0)return;
+  calmDown(); nudge(); var b=blocker(i), my=token;
+  if(!b){
+    alive.splice(alive.indexOf(i),1); play("slide");
+    var g=parts[i].g; g.removeAttribute("tabindex"); g.removeAttribute("role"); g.setAttribute("aria-hidden","true");
+    var len=pieces[i].length+Math.max(lv.w,lv.h)+2;
+    run(Math.min(620,220+len*16),function(k){if(my===token)place(i,k*k*len)},function(){if(my===token)g.remove()});
+    if(!alive.length){busy=true;clearTimeout(idle);setTimeout(function(){if(my===token)cleared()},calm?100:560)}
+    else if(step===0&&!daily)say("It left! Now clear the rest.");
+    return;
+  }
+  wrong++; misses++; tries(); play("blocked"); tint(i,true); tint(b.by,true);
+  var far=Math.max(.15,b.n-1+.25);
+  run(Math.min(420,200+far*40),function(k){if(my===token)place(i,far*Math.sin(Math.PI*k))},function(){if(my===token){place(i,0);setTimeout(function(){if(my===token&&!busy){tint(i);tint(b.by)}},220)}});
+  if(wrong>=3){busy=true;clearTimeout(idle);setTimeout(function(){if(my===token)failed()},calm?300:800)}
+  else say("Blocked by the red arrow. Move that one first.");
+}
+svg.addEventListener("pointerdown",function(e){
+  if(e.button)return; wake(); if(busy)return;
+  var m=svg.getScreenCTM(); if(!m)return; var pt=svg.createSVGPoint(); pt.x=e.clientX;pt.y=e.clientY; pt=pt.matrixTransform(m.inverse());
+  var best=-1,near=.85; alive.forEach(function(i){pieces[i].forEach(function(c){var d=Math.max(Math.abs(c[0]-pt.x),Math.abs(c[1]-pt.y));if(d<near){near=d;best=i}})});
+  if(best>=0)tap(best);
+});
+$("again").onclick=function(){load(lv);hello()};
+
+/* ---- cards ---- */
+function card(title,text,buttons){
+  var c=$("card"); c.textContent=""; svg.setAttribute("aria-hidden","true"); svg.textContent=""; $("again").disabled=true; say("");
+  var h=document.createElement("h2"); h.textContent=title; h.tabIndex=-1; c.appendChild(h);
+  text.forEach(function(t){var p=document.createElement("p");p.textContent=t;c.appendChild(p)});
+  buttons.forEach(function(b){var e=document.createElement(b.href?"a":"button");e.className="btn"+(b.quiet?" quiet":"");e.textContent=b.t;if(b.href)e.href=b.href;else e.onclick=function(){b.go(e)};c.appendChild(e)});
+  c.hidden=false; h.focus({preventScroll:true});
+}
+var android=/Android/i.test(navigator.userAgent);
+function game(){return {t:android?"Play the full game early":"Get it on your Android phone",href:JOIN}}
+function hello(){
+  say(daily?"Everyone gets the same board today.":["Tap an arrow. It leaves if nothing is in its way.","If something blocks an arrow, move that one first.","Three wrong taps and the board starts again.","No ad in between. Next board!","A picture board. What is it?","The last one. Take your time."][step]);
+}
+function failed(){fails++;card("So close!",["Three wrong taps. Look at where each arrow points before you tap."],[{t:"Try again",go:function(){load(lv);hello()}}])}
+function cleared(){
+  play("clear"); fails=0;
+  if(daily){
+    var line=misses?misses+(misses===1?" wrong tap":" wrong taps"):"no wrong taps";
+    last=pieces.length+" arrows, "+line; store("day",dayKey());
+    card(misses?"Board cleared!":"Perfect!",["Today's board: "+last+".","A new one waits here tomorrow."],[{t:"Challenge a friend",go:share},Object.assign(game(),{quiet:true})]); return;
+  }
+  step++; store("step",step);
+  if(step<WEB.length){say("Clear!");load(WEB[step]);hello();return}
+  finished();
+}
+function finished(){
+  card("You cleared all "+WEB.length+"!",["The full game has 363 boards and a new puzzle every day. No ads between levels.",android?"It is still being tested, so joining takes three short steps.":"It is made for Android and still being tested."],
+    [game(),{t:"Play the board of the day",quiet:true,go:today}]);
+}
+function dayNumber(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function dayKey(){return String(dayNumber())}
+function today(){daily=true;fails=0;load(DAY[dayNumber()%DAY.length]);hello()}
+function share(btn){
+  var url="https://kagr2503.github.io/play/?day=1&from=share",text="I cleared today's arrow board: "+last+". Can you?";
+  if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});return}
+  var ok=function(){btn.textContent="Copied. Paste it to a friend"},no=function(){btn.textContent=url.replace("https://","")};
+  navigator.clipboard?navigator.clipboard.writeText(text+" "+url).then(ok,no):no();
+}
+
+/* ---- start ---- */
+if(new URLSearchParams(location.search).get("day")==="1")today();
+else{step=Math.min(+store("step")||0,WEB.length); if(step>=WEB.length)finished(); else{load(WEB[step]);hello()}}
+})();
+</script>
+</body>
+</html>
