@@ -4,6 +4,9 @@
     "namespace": "android_app",
     "package_name": "com.kagr.lastinch",
     "sha256_cert_fingerprints": [
+      "35:C5:EE:AF:36:57:28:A1:5B:89:53:CA:29:B8:2D:82:73:C0:59:83:3D:A9:E6:54:1A:80:69:2F:58:A2:93:24",
+      "69:F4:81:E7:39:B4:1D:59:BC:F0:92:C4:4C:6D:1D:6F:E5:B2:CB:C9:FA:9D:6F:D1:51:DF:15:58:EF:2A:32:BD",
+      "0C:7B:79:90:CA:F3:59:08:0F:56:44:76:7B:F8:B1:D7:64:0A:78:42:8E:4B:6A:17:F2:0F:9B:12:42:56:5E:A1",
       "41:41:2C:38:97:71:CE:67:3D:86:99:CC:6E:DB:71:CD:7E:09:A3:B2:AC:FC:90:AC:E2:8F:04:E1:7E:A6:4F:4F",
       "B1:34:EA:6E:10:1A:78:B8:2D:12:66:FB:39:36:CC:9F:9B:19:B8:7E:AE:E4:32:2F:E5:7A:76:C7:82:E8:4B:4A"
     ]
