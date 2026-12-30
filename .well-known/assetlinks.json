@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.kagr.lastinch",
+    "sha256_cert_fingerprints": [
+      "41:41:2C:38:97:71:CE:67:3D:86:99:CC:6E:DB:71:CD:7E:09:A3:B2:AC:FC:90:AC:E2:8F:04:E1:7E:A6:4F:4F",
+      "B1:34:EA:6E:10:1A:78:B8:2D:12:66:FB:39:36:CC:9F:9B:19:B8:7E:AE:E4:32:2F:E5:7A:76:C7:82:E8:4B:4A"
+    ]
+  }
+}]
