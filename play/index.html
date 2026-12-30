@@ -67,9 +67,10 @@ footer a{color:#fff;font-size:16px;padding:10px;min-height:44px}
   <svg id="board" aria-label="Puzzle board"></svg>
   <div id="card" hidden></div>
 </div>
-<footer><a id="get" href="join/">Get the full game for Android</a></footer>
+<footer><a id="get" href="join/">Get the full game for Android</a> <a href="/privacy/" style="margin-left:14px;opacity:.8">Privacy</a></footer>
 </main>
 <noscript><p style="padding:20px">This puzzle needs JavaScript. You can still <a href="join/" style="color:#fff">get the full game</a>.</p></noscript>
+<script src="/count.js"></script>
 <script src="boards.js"></script>
 <script>
 (function(){
@@ -150,6 +151,7 @@ function draw(){
 
 /* ---- play ---- */
 function tries(){var t=$("tries"),left=3-wrong;[].forEach.call(t.children,function(e,k){e.className=k<left?"":"gone"});t.setAttribute("aria-label",left+" wrong taps left")}
+function count(n){if(window.tally)window.tally(n)}
 function say(t){$("say").textContent=t}
 function nudge(){clearTimeout(idle);idle=setTimeout(function(){var f=free();if(f.length&&!busy)parts[f[0]].g.classList.add("free")},fails>1?2500:step===0&&!daily?3500:12000)}
 function calmDown(){parts.forEach(function(q){q.g.classList.remove("free")})}
@@ -169,7 +171,7 @@ function tap(i){
   if(busy||alive.indexOf(i)<0)return;
   calmDown(); nudge(); var b=blocker(i), my=token;
   if(!b){
-    alive.splice(alive.indexOf(i),1); play("slide");
+    count("play-1-first-arrow"); alive.splice(alive.indexOf(i),1); play("slide");
     var g=parts[i].g; g.removeAttribute("tabindex"); g.removeAttribute("role"); g.setAttribute("aria-hidden","true");
     var len=pieces[i].length+Math.max(lv.w,lv.h)+2;
     run(Math.min(620,220+len*16),function(k){if(my===token)place(i,k*k*len)},function(){if(my===token)g.remove()});
@@ -209,10 +211,10 @@ function cleared(){
   play("clear"); fails=0;
   if(daily){
     var line=misses?misses+(misses===1?" wrong tap":" wrong taps"):"no wrong taps";
-    last=pieces.length+" arrows, "+line; store("day",dayKey());
+    last=pieces.length+" arrows, "+line; store("day",dayKey()); count("play-day-cleared");
     card(misses?"Board cleared!":"Perfect!",["Today's board: "+last+".","A new one waits here tomorrow."],[{t:"Challenge a friend",go:share},Object.assign(game(),{quiet:true})]); return;
   }
-  step++; store("step",step);
+  step++; store("step",step); count("play-2-board-"+step+"-cleared");
   if(step<WEB.length){say("Clear!");load(WEB[step]);hello();return}
   finished();
 }
@@ -224,6 +226,7 @@ function dayNumber(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear()
 function dayKey(){return String(dayNumber())}
 function today(){daily=true;fails=0;load(DAY[dayNumber()%DAY.length]);hello()}
 function share(btn){
+  count("play-share");
   var url="https://kagr2503.github.io/play/?day=1&from=share",text="I cleared today's arrow board: "+last+". Can you?";
   if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});return}
   var ok=function(){btn.textContent="Copied. Paste it to a friend"},no=function(){btn.textContent=url.replace("https://","")};
