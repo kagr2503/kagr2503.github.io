@@ -176,7 +176,7 @@ function tap(i){
     var len=pieces[i].length+Math.max(lv.w,lv.h)+2;
     run(Math.min(620,220+len*16),function(k){if(my===token)place(i,k*k*len)},function(){if(my===token)g.remove()});
     if(!alive.length){busy=true;clearTimeout(idle);setTimeout(function(){if(my===token)cleared()},calm?100:560)}
-    else if(step===0&&!daily)say("It left! Now clear the rest.");
+    else if(step===0&&!daily)say("One down! Now clear the rest.");
     return;
   }
   wrong++; misses++; tries(); play("blocked"); tint(i,true); tint(b.by,true);
